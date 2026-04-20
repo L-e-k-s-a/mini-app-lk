@@ -1,4 +1,3 @@
-import { ShortSchedule } from '@/features/schedule/short-schedule/short-schedule';
 import { MainLayout } from '@/shared/layouts';
 import { Typography } from '@/shared/ui';
 import { DropDown } from '@/shared/ui/drop-down/drop-down';
@@ -10,7 +9,6 @@ const Student = () => {
 	return (
 		<MainLayout>
 			<Profile />
-			<ShortSchedule />
 		</MainLayout>
 	);
 };
