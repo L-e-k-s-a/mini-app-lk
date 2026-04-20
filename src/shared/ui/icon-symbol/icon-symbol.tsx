@@ -19,6 +19,7 @@ const MAPPING = {
 	'house.fill': 'home',
 	'paperplane.fill': 'send',
 	'chevron.left.forwardslash.chevron.right': 'code',
+	'chevron.left': 'chevron-left',
 	'chevron.right': 'chevron-right',
 	'chevron.up': 'expand-less',
 	'chevron.down': 'expand-more',
