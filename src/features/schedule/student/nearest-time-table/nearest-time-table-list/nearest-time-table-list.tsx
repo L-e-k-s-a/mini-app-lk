@@ -1,4 +1,4 @@
-import { NearestTimeTableButtonMore } from '@/features/schedule/student/nearest-time-table/nearest-time-table-button-more/nearest-time-table-more';
+import { NearestTimeTableButtonMore } from '@/features/schedule/student/nearest-time-table/nearest-time-table-button-more/nearest-time-table-button-more';
 import { NearestTimeTableItem } from '@/features/schedule/student/nearest-time-table/nearest-time-table-item/nearest-time-table-item';
 import { NoDataState } from '@/shared/ui/no-data-state/no-data-state';
 import { VStack } from '@/shared/ui/stacks/v-stack/v-stack';
