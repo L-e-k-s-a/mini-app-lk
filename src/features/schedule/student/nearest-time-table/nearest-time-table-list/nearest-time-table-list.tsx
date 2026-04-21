@@ -1,8 +1,8 @@
+import { NearestTimeTableButtonMore } from '@/features/schedule/student/nearest-time-table/nearest-time-table-button-more/nearest-time-table-more';
 import { NearestTimeTableItem } from '@/features/schedule/student/nearest-time-table/nearest-time-table-item/nearest-time-table-item';
-import { NearestTimeTableMore } from '@/features/schedule/student/nearest-time-table/nearest-time-table-more/nearest-time-table-more';
 import { NoDataState } from '@/shared/ui/no-data-state/no-data-state';
 import { VStack } from '@/shared/ui/stacks/v-stack/v-stack';
-import { StyleSheet, TouchableOpacity } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 export const NearestTimeTableList = () => {
 	const mock = [
@@ -29,15 +29,14 @@ export const NearestTimeTableList = () => {
 			) : (
 				<NoDataState />
 			)}
-			<NearestTimeTableMore disabled={Boolean(mock.length)}/>
+			<NearestTimeTableButtonMore disabled={Boolean(mock.length)} />
 		</VStack>
 	);
 };
 
-
 const styles = StyleSheet.create({
 	list: {
 		gap: 10,
-		padding: 10
-	}
-})
+		padding: 10,
+	},
+});
