@@ -71,9 +71,17 @@ const borderCard = StyleSheet.create({
 });
 
 const variantCard = StyleSheet.create({
-	normal: {},
-	light: {},
-	outlined: {},
+	normal: {
+		backgroundColor: Colors.white
+	},
+	light: {
+		backgroundColor: Colors.white
+	},
+	outlined: {
+		borderWidth: 1,
+		borderStyle: 'solid',
+		borderColor: Colors.black
+	},
 });
 
 const paddings = StyleSheet.create({

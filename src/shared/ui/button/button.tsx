@@ -1,6 +1,7 @@
 import { Colors } from '@/shared/constants/model/theme';
 import React from 'react';
 import {
+	StyleProp,
 	StyleSheet,
 	Text,
 	TextStyle,
@@ -10,18 +11,20 @@ import {
 
 interface ButtonProps {
 	title: string;
-	onPress: () => void;
 	variant?: 'primary' | 'secondary';
-	style?: ViewStyle;
+	disabled?: boolean;
 	textStyle?: TextStyle;
+	style?: StyleProp<ViewStyle>;
+	onPress: () => void;
 }
 
 export const Button: React.FC<ButtonProps> = ({
 	title,
-	onPress,
 	variant = 'primary',
-	style,
+	disabled = false,
 	textStyle,
+	style,
+	onPress,
 }) => {
 	const buttonStyles = {
 		primary: styles.primaryButton,
@@ -35,6 +38,7 @@ export const Button: React.FC<ButtonProps> = ({
 
 	return (
 		<TouchableOpacity
+			disabled={disabled}
 			style={[buttonStyles[variant], style]}
 			onPress={onPress}>
 			<Text style={[textStyles[variant], textStyle]}>{title}</Text>
@@ -42,31 +46,32 @@ export const Button: React.FC<ButtonProps> = ({
 	);
 };
 
+const commonButton = {
+	paddingVertical: 12,
+	paddingHorizontal: 24,
+	borderRadius: 8,
+	alignItems: 'center',
+	justifyContent: 'center',
+} as const;
+
+const commonText = { fontSize: 16, fontWeight: '600' } as const;
+
 const styles = StyleSheet.create({
 	primaryButton: {
 		backgroundColor: Colors.primary,
-		paddingVertical: 12,
-		paddingHorizontal: 24,
-		borderRadius: 8,
-		alignItems: 'center',
-		justifyContent: 'center',
+		...commonButton,
 	},
 	secondaryButton: {
 		backgroundColor: Colors.secondary,
-		paddingVertical: 12,
-		paddingHorizontal: 24,
-		borderRadius: 8,
-		alignItems: 'center',
-		justifyContent: 'center',
+		...commonButton,
 	},
+
 	primaryText: {
 		color: Colors.white,
-		fontSize: 16,
-		fontWeight: '600',
+		...commonText,
 	},
 	secondaryText: {
 		color: Colors.text,
-		fontSize: 16,
-		fontWeight: '600',
+		...commonText,
 	},
 });
