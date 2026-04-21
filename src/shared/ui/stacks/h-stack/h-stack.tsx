@@ -3,7 +3,7 @@ import { StyleProp, StyleSheet, View, ViewStyle } from "react-native"
 
 
 type VStackProps = {
-  children?: ReactNode,
+  children: ReactNode,
   style?: StyleProp<ViewStyle>
 }
 
