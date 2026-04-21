@@ -32,6 +32,7 @@ const MAPPING = {
 	'lock.fill': 'lock',
 	'questionmark.circle.fill': 'help',
 	'ant.fill': 'bug-report',
+	'calendar': 'calendar-month',
 	repeat: 'refresh',
 	clock: 'lock-clock',
 } as IconMapping;
