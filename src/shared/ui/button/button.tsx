@@ -1,5 +1,5 @@
 import { Colors } from '@/shared/constants/model/theme';
-import React from 'react';
+import React, { ReactNode } from 'react';
 import {
 	StyleProp,
 	StyleSheet,
@@ -10,10 +10,12 @@ import {
 } from 'react-native';
 
 interface ButtonProps {
-	title: string;
+	title?: string;
 	variant?: 'primary' | 'secondary';
 	disabled?: boolean;
 	textStyle?: TextStyle;
+	addonLeft?: ReactNode;
+	addonRight?: ReactNode; 
 	style?: StyleProp<ViewStyle>;
 	onPress: () => void;
 }
@@ -23,6 +25,8 @@ export const Button: React.FC<ButtonProps> = ({
 	variant = 'primary',
 	disabled = false,
 	textStyle,
+	addonLeft,
+	addonRight,
 	style,
 	onPress,
 }) => {
@@ -41,7 +45,9 @@ export const Button: React.FC<ButtonProps> = ({
 			disabled={disabled}
 			style={[buttonStyles[variant], style]}
 			onPress={onPress}>
+			{addonLeft}
 			<Text style={[textStyles[variant], textStyle]}>{title}</Text>
+			{addonRight}
 		</TouchableOpacity>
 	);
 };
