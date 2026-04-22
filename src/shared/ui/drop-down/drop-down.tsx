@@ -17,6 +17,8 @@ import {
 type DropDownProps = {
 	iconName?: IconSymbolName;
 	title: string;
+	isPersonalDrop?: boolean;
+	setIsPersonalDrop?: (isDrop: boolean) => void;
 	renderDropList: () => ReactNode;
 	style?: StyleProp<ViewStyle>;
 };
@@ -25,12 +27,20 @@ export const DropDown = ({
 	iconName,
 	title,
 	renderDropList,
+	setIsPersonalDrop,
+	isPersonalDrop,
 	style,
 }: DropDownProps) => {
 	const [isDrop, setIsDrop] = useState(false);
 
+	const isOpen = isPersonalDrop !== undefined ? isPersonalDrop : isDrop;
+
 	const handleDrop = () => {
 		setIsDrop((prev) => !prev);
+	};
+
+	const handlePersonalDrop = () => {
+		setIsPersonalDrop?.(!isPersonalDrop);
 	};
 
 	return (
@@ -46,8 +56,11 @@ export const DropDown = ({
 					)}
 					<Typography>{title}</Typography>
 				</HStack>
-				<TouchableOpacity onPress={handleDrop}>
-					{isDrop ? (
+				<TouchableOpacity
+					onPress={
+						isPersonalDrop !== undefined ? handlePersonalDrop : handleDrop
+					}>
+					{isOpen ? (
 						<IconSymbol
 							style={styles.iconArrowUp}
 							name='chevron.up'
@@ -62,8 +75,7 @@ export const DropDown = ({
 					)}
 				</TouchableOpacity>
 			</HStack>
-
-			{isDrop && renderDropList()}
+			{isOpen && renderDropList()}
 		</VStack>
 	);
 };
@@ -73,7 +85,7 @@ const styles = StyleSheet.create({
 		justifyContent: 'space-between',
 	},
 	title: {
-		alignItems: 'center'
+		alignItems: 'center',
 	},
 	iconCalendar: {
 		fontSize: 30,
