@@ -33,6 +33,7 @@ const MAPPING = {
 	'questionmark.circle.fill': 'help',
 	'ant.fill': 'bug-report',
 	'calendar': 'calendar-month',
+	'checkmark.circle.fill' : 'check-circle',
 	repeat: 'refresh',
 	clock: 'lock-clock',
 } as IconMapping;
