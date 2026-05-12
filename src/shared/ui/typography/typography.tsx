@@ -1,10 +1,10 @@
 import React from 'react';
-import { StyleSheet, Text, TextStyle } from 'react-native';
+import { StyleProp, StyleSheet, Text, TextStyle } from 'react-native';
 
 interface TypographyProps {
 	children: React.ReactNode;
 	variant?: 'h1' | 'h2' | 'h3' | 'body' | 'caption';
-	style?: TextStyle;
+	style?: StyleProp<TextStyle>;
 }
 
 export const Typography: React.FC<TypographyProps> = ({
